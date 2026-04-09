@@ -1,0 +1,385 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  --bg: radial-gradient(
+    circle at 15% 10%,
+    #111827 0%,
+    #0b1220 45%,
+    #070b14 100%
+  );
+  --card: #111b2f;
+  --line: #253349;
+  --text: #e5edf9;
+  --muted: #9db0c8;
+  --brand: linear-gradient(135deg, #3b82f6, #2563eb);
+  --brand-solid: #3b82f6;
+  --brand-dark: #1d4ed8;
+  --accent: #0f9b8e;
+  --error: #dc2626;
+  --chip: #1b2a3f;
+  --chip-text: #b8c7dc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.page-shell {
+  padding: 22px;
+}
+
+.app-shell {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.95fr) minmax(360px, 1.05fr);
+  gap: 20px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 20px 45px rgba(2, 8, 23, 0.5);
+  padding: 22px;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.42rem, 1.12rem + 1vw, 2.1rem);
+  letter-spacing: -0.02em;
+}
+
+.panel-heading {
+  margin: 10px 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #d1def0;
+}
+
+.subtitle {
+  margin: 8px 0 16px;
+  color: var(--muted);
+}
+
+.panel-top-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--chip);
+  color: var(--chip-text);
+}
+
+.chip-brand {
+  background: #1e3a8a;
+  color: #dbeafe;
+}
+
+.readme-form {
+  display: grid;
+  gap: 10px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.field-note {
+  margin: -4px 0 4px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 13px;
+  outline: none;
+  color: var(--text);
+  background: #0d1628;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--brand-solid);
+  background: #111d33;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8ea3bf;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.btn-row,
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.14s ease,
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.01);
+  filter: brightness(0.98);
+}
+
+.primary-btn {
+  background: var(--brand);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(11, 99, 246, 0.26);
+}
+
+.primary-btn:hover {
+  box-shadow: 0 12px 26px rgba(11, 99, 246, 0.32);
+}
+
+.ghost-btn {
+  background: #1b2b45;
+  color: #d6e4fb;
+}
+
+.accent-btn {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 121, 107, 0.22);
+}
+
+.btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.error-text {
+  margin: 2px 0 0;
+  color: #f87171;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.toolbar-meta {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.markdown-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #0d1525;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.markdown-box {
+  width: 100%;
+  height: 320px;
+  font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: #dce8ff;
+  background: #0f1a2d;
+  border: 1px solid #2a3d5b;
+  border-radius: 12px;
+  padding: 12px;
+  overflow: auto;
+}
+
+.preview-heading {
+  margin: 0 0 10px;
+}
+
+.preview {
+  border: 1px solid #2a374d;
+  border-radius: 14px;
+  padding: 16px;
+  min-height: 320px;
+  max-height: 420px;
+  overflow: auto;
+  line-height: 1.7;
+  color: #dbe7f8;
+  background: #0c1424;
+}
+
+.preview h1,
+.preview h2,
+.preview h3 {
+  margin-top: 1.2em;
+  margin-bottom: 0.65em;
+}
+
+.preview h1 {
+  margin-top: 0;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid #2d3b52;
+}
+
+.preview h2 {
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid #2d3b52;
+}
+
+.preview p {
+  margin: 0.8em 0;
+}
+
+.preview pre {
+  background: #111e33;
+  border-radius: 10px;
+  padding: 12px;
+  overflow: auto;
+}
+
+.preview pre,
+.preview code {
+  font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+
+.preview code {
+  background: #16243a;
+  padding: 0.15em 0.35em;
+  border-radius: 6px;
+}
+
+.preview pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.preview ul {
+  padding-left: 24px;
+}
+
+.preview blockquote {
+  margin: 12px 0;
+  border-left: 4px solid #4b688f;
+  padding-left: 12px;
+  color: #9db3d1;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.45s ease both;
+}
+
+.fade-in-up-delayed {
+  animation: fadeInUp 0.45s ease 0.08s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .page-shell {
+    padding: 16px;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+  }
+
+  .toolbar-actions,
+  .btn-row {
+    width: 100%;
+  }
+
+  .toolbar-actions button,
+  .btn-row button {
+    flex: 1;
+    justify-content: center;
+  }
+}
